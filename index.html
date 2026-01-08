@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anystyle - Art & Intelligence</title>
+
+  <link rel="icon" type="image/png" href="/images/logo.png" />
+
+  <!-- SEO / Social -->
+  <meta name="description" content="写真とデジタル技術で、会社の『伝える力』を強くする。撮影からWeb・AI活用までワンストップで支援します。" />
+  <meta name="theme-color" content="#020617" />
+
+  <!-- Theme: set before paint to avoid flash -->
+  <script>
+    (function () {
+      try {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      } catch (e) {
+        // no-op
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style id="theme-vars">
+    :root {
+      /* Light Theme (Reduced Glare)
+         We store RGB triplets so Tailwind can apply opacity like bg-canvas/80.
+      */
+      --canvas: 240 242 245; /* #F0F2F5 */
+      --canvas-2: 226 232 240; /* #E2E8F0 */
+      --canvas-3: 203 213 225; /* #CBD5E1 */
+
+      --ink: 30 41 59; /* #1E293B */
+      --ink-muted: 51 65 85; /* #334155 */
+      --ink-subtle: 100 116 139; /* #64748B */
+
+      --line: 15 23 42; /* #0F172A */
+
+      --gold-400: 212 175 55; /* #D4AF37 */
+      --gold-500: 180 83 9; /* #B45309 */
+    }
+
+    html.dark {
+      /* Dark Theme */
+      --canvas: 2 6 23; /* #020617 */
+      --canvas-2: 15 23 42; /* #0F172A */
+      --canvas-3: 21 31 46; /* #151F2E */
+
+      --ink: 255 255 255;
+      --ink-muted: 214 224 240; /* slightly muted */
+      --ink-subtle: 148 163 184; /* subtle */
+
+      --line: 255 255 255;
+
+      --gold-400: 212 175 55; /* #D4AF37 */
+      --gold-500: 197 160 40; /* #C5A028 */
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          colors: {
+            ink: {
+              DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
+              muted: 'rgb(var(--ink-muted) / <alpha-value>)',
+              subtle: 'rgb(var(--ink-subtle) / <alpha-value>)',
+            },
+            gold: {
+              400: 'rgb(var(--gold-400) / <alpha-value>)',
+              500: 'rgb(var(--gold-500) / <alpha-value>)',
+            },
+            canvas: {
+              DEFAULT: 'rgb(var(--canvas) / <alpha-value>)',
+              2: 'rgb(var(--canvas-2) / <alpha-value>)',
+              3: 'rgb(var(--canvas-3) / <alpha-value>)',
+            },
+            line: {
+              DEFAULT: 'rgb(var(--line) / <alpha-value>)',
+            },
+          }
+        },
+      },
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+
+<body class="bg-canvas text-ink antialiased selection:bg-gold-500 selection:text-black">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

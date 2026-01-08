@@ -1,0 +1,137 @@
+/*
+  Global UI/UX foundation
+  - Theme tokens live in index.html (so they load before paint)
+  - This file focuses on accessibility, motion safety, and “polish” defaults.
+*/
+
+/* Smooth scrolling for hash links + scrollIntoView */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset anchored sections for the fixed navbar */
+section[id],
+footer[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Better text rendering */
+html {
+  text-rendering: geometricPrecision;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+/* Focus rings that work on both dark/light themes */
+:focus-visible {
+  outline: 2px solid rgb(var(--gold-400));
+  outline-offset: 3px;
+}
+
+/* A11y: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Theme-aware scrollbar (WebKit) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--canvas-2));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink) / 0.22);
+  border-radius: 999px;
+  border: 2px solid rgb(var(--canvas-2));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ink) / 0.32);
+}
+
+/* Utility: visually-hidden but focusable skip link */
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: rgb(var(--canvas-2));
+  color: rgb(var(--ink));
+  border: 1px solid rgb(var(--ink) / 0.18);
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Animations used across the site */
+.animate-fade-in-up {
+  animation: fadeInUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  33% {
+    transform: translateY(-22px) translateX(18px);
+  }
+  66% {
+    transform: translateY(18px) translateX(-18px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.15);
+  }
+}
+
+.animate-float {
+  animation: float 16s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 8s ease-in-out infinite;
+}
