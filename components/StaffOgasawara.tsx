@@ -29,7 +29,7 @@ const StaffOgasawara: React.FC = () => {
             <div className="rounded-3xl border border-line bg-canvas-2/55 backdrop-blur-sm p-6 shadow-2xl">
               <div className="relative overflow-hidden rounded-2xl aspect-[4/5]">
                 <img
-                  src="/images/profile/ogasawara.jpg"
+                  src="/images/profile/ogasawara.png"
                   alt="小笠原啓祐"
                   className="w-full h-full object-cover"
                   loading="lazy"
