@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import About from '../components/About';
 import PhotographerProfile from '../components/PhotographerProfile';
+import StaffOgasawara from '../components/StaffOgasawara';
 import PhotographySection from '../components/PhotographySection';
 import AISection from '../components/AISection';
 import ContactSection from '../components/ContactSection';
@@ -32,6 +33,7 @@ const Home: React.FC = () => {
                 <Hero />
                 <About />
                 <PhotographerProfile />
+                <StaffOgasawara />
                 <PhotographySection />
                 <AISection />
                 <ContactSection />
