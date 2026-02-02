@@ -45,7 +45,8 @@ const StaffOgasawara: React.FC = () => {
                 </div>
                 <h3 className="mt-3 text-2xl font-serif text-ink">小笠原 啓祐</h3>
                 <p className="text-sm text-ink-subtle">Keisuke Ogasawara</p>
-                <p className="mt-2 text-xs font-mono text-gold-500">福岡県出身</p>
+                <p className="mt-1 text-sm font-medium text-gold-500">最高技術責任者</p>
+                <p className="mt-2 text-xs font-mono text-ink-muted">福岡県出身</p>
 
                 <div className="mt-5 h-px w-full bg-line/60" />
                 <p className="mt-5 text-sm leading-relaxed text-ink-muted">
