@@ -2,6 +2,7 @@ import React from 'react';
 import { SectionId } from '../types';
 import { Award, Camera, ExternalLink, User } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const PhotographerProfile: React.FC = () => {
   const navigate = useNavigate();
@@ -24,6 +25,8 @@ const PhotographerProfile: React.FC = () => {
     }
   ];
 
+  const { ref: sectionRef, isVisible } = useScrollReveal();
+
   return (
     <section id={SectionId.PROFILE} className="relative py-20 md:py-28 overflow-hidden">
       {/* Background */}
@@ -38,7 +41,7 @@ const PhotographerProfile: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-canvas via-canvas/95 to-canvas" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-6">
+      <div ref={sectionRef} className={`mx-auto max-w-7xl px-6 reveal ${isVisible ? 'visible' : ''}`}>
         <div className="flex flex-col lg:flex-row gap-10 items-start">
           {/* Profile Card */}
           <div className="lg:w-[360px] lg:sticky lg:top-24">

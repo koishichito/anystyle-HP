@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { SectionId } from '../types';
 import { Mail, Clock, ShieldCheck, ArrowRight, Copy, Check } from 'lucide-react';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 type ContactForm = {
   name: string;
@@ -78,6 +79,8 @@ const ContactSection: React.FC = () => {
     window.location.href = mailto;
   };
 
+  const { ref: sectionRef, isVisible } = useScrollReveal();
+
   return (
     <section id={SectionId.CONTACT} className="py-20 md:py-28 border-t border-line/50 relative overflow-hidden">
       {/* Background accents */}
@@ -87,7 +90,7 @@ const ContactSection: React.FC = () => {
         <div className="absolute -bottom-40 -right-24 w-[560px] h-[560px] rounded-full bg-sky-500/10 blur-[110px]" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-6">
+      <div ref={sectionRef} className={`mx-auto max-w-7xl px-6 reveal ${isVisible ? 'visible' : ''}`}>
         <div className="flex flex-col lg:flex-row gap-10 items-start">
           {/* Copy */}
           <div className="lg:w-[420px]">
