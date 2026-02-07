@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { SectionId } from '../types';
 import { Mail, Clock, ShieldCheck, ArrowRight, Copy, Check } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SectionDivider from './SectionDivider';
 
 type ContactForm = {
   name: string;
@@ -82,7 +83,8 @@ const ContactSection: React.FC = () => {
   const { ref: sectionRef, isVisible } = useScrollReveal();
 
   return (
-    <section id={SectionId.CONTACT} className="py-20 md:py-28 border-t border-line/50 relative overflow-hidden">
+    <section id={SectionId.CONTACT} className="py-20 md:py-28 relative overflow-hidden">
+      <SectionDivider variant="gold" />
       {/* Background accents */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-gradient-to-b from-canvas to-canvas-2" />

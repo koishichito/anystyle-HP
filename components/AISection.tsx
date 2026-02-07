@@ -3,6 +3,7 @@ import { SectionId } from '../types';
 import { Smartphone, MessageSquare, Users, Globe, ArrowRight, Zap } from 'lucide-react';
 import GeminiConceptGenerator from './GeminiConceptGenerator';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SectionDivider from './SectionDivider';
 
 const AISection: React.FC = () => {
   const services = [
@@ -53,7 +54,8 @@ const AISection: React.FC = () => {
   const { ref: sectionRef, isVisible } = useScrollReveal();
 
   return (
-    <section id={SectionId.AI} className="py-20 md:py-28 border-t border-line/50 relative overflow-hidden">
+    <section id={SectionId.AI} className="py-20 md:py-28 relative overflow-hidden">
+      <SectionDivider variant="sky" />
       {/* Cyber Grid Background */}
       <div
         className="absolute inset-0 opacity-[0.06] dark:opacity-[0.10]"

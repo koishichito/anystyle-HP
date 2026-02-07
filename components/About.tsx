@@ -2,6 +2,7 @@ import React from 'react';
 import { SectionId } from '../types';
 import { CheckCircle2, MessageSquareText, Camera, Sparkles } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SectionDivider from './SectionDivider';
 
 const About: React.FC = () => {
   const values = [
@@ -46,7 +47,8 @@ const About: React.FC = () => {
   const { ref: sectionRef, isVisible } = useScrollReveal();
 
   return (
-    <section id={SectionId.ABOUT} className="py-20 md:py-28 border-t border-line/50">
+    <section id={SectionId.ABOUT} className="py-20 md:py-28">
+      <SectionDivider variant="gold" />
       <div ref={sectionRef} className={`mx-auto max-w-7xl px-6 reveal ${isVisible ? 'visible' : ''}`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Copy */}
