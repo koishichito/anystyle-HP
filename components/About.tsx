@@ -87,7 +87,7 @@ const About: React.FC = () => {
               {values.map((value) => (
                 <div
                   key={value.title}
-                  className="rounded-2xl border border-line bg-canvas-2/40 backdrop-blur-sm p-6 hover:bg-canvas-2/70 transition"
+                  className="card-glow rounded-2xl border border-line bg-canvas-2/40 backdrop-blur-sm p-6 hover:bg-canvas-2/70 transition"
                 >
                   <h3 className="text-base font-serif text-ink">{value.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{value.description}</p>

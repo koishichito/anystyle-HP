@@ -93,7 +93,7 @@ const AISection: React.FC = () => {
             return (
               <div
                 key={index}
-                className={`rounded-3xl border border-line bg-canvas-2/45 backdrop-blur-sm p-6 md:p-8 ${colors.border} transition-all duration-500 group`}
+                className={`card-glow card-glow-ai rounded-3xl border border-line bg-canvas-2/45 backdrop-blur-sm p-6 md:p-8 ${colors.border} transition-all duration-500 group`}
               >
                 <div className={`w-14 h-14 ${colors.iconBg} border border-line rounded-2xl flex items-center justify-center mb-6 ${colors.text} group-hover:scale-110 transition-transform`}>
                   <Icon size={32} />

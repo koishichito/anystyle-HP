@@ -94,7 +94,7 @@ const PhotographySection: React.FC = () => {
             return (
               <div
                 key={service.title}
-                className="group rounded-3xl border border-line bg-canvas-2/40 backdrop-blur-sm p-6 hover:bg-canvas-2/70 transition"
+                className="group card-glow rounded-3xl border border-line bg-canvas-2/40 backdrop-blur-sm p-6 hover:bg-canvas-2/70 transition"
               >
                 <div className="w-12 h-12 rounded-2xl bg-gold-500/10 border border-line flex items-center justify-center text-gold-500 mb-5 group-hover:scale-105 transition-transform">
                   <Icon size={22} />

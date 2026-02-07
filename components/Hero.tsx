@@ -59,7 +59,7 @@ const Hero: React.FC = () => {
                 { title: '更新できる資産化', body: '素材を“運用できる形”で納品。' },
                 { title: 'AIで発信を継続', body: '問い合わせ対応・情報発信を自動化。' },
               ].map((b) => (
-                <div key={b.title} className="rounded-2xl border border-line bg-canvas-2/60 backdrop-blur-sm p-4">
+                <div key={b.title} className="card-glow rounded-2xl border border-line bg-canvas-2/60 backdrop-blur-sm p-4">
                   <p className="text-sm font-medium text-ink">{b.title}</p>
                   <p className="mt-1 text-xs leading-relaxed text-ink-subtle">{b.body}</p>
                 </div>
