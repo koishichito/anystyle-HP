@@ -2,6 +2,8 @@ import React from 'react';
 import { SectionId } from '../types';
 import { Camera, Building2, Heart, ArrowRight, ExternalLink } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import SectionDivider from './SectionDivider';
 
 const PhotographySection: React.FC = () => {
   const navigate = useNavigate();
@@ -54,9 +56,12 @@ const PhotographySection: React.FC = () => {
     { src: "/images/portfolio/enjoying%20girl%20in%20pool.png", alt: 'ポートフォリオ：ライフスタイル' },
   ];
 
+  const { ref: sectionRef, isVisible } = useScrollReveal();
+
   return (
-    <section id={SectionId.PHOTO} className="py-20 md:py-28 border-t border-line/50">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id={SectionId.PHOTO} className="py-20 md:py-28">
+      <SectionDivider variant="gold" />
+      <div ref={sectionRef} className={`mx-auto max-w-7xl px-6 reveal ${isVisible ? 'visible' : ''}`}>
         <div className="flex flex-col lg:flex-row items-end justify-between gap-8 mb-12 md:mb-16">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 text-gold-500">
@@ -91,7 +96,7 @@ const PhotographySection: React.FC = () => {
             return (
               <div
                 key={service.title}
-                className="group rounded-3xl border border-line bg-canvas-2/40 backdrop-blur-sm p-6 hover:bg-canvas-2/70 transition"
+                className="group card-glow rounded-3xl border border-line bg-canvas-2/40 backdrop-blur-sm p-6 hover:bg-canvas-2/70 transition"
               >
                 <div className="w-12 h-12 rounded-2xl bg-gold-500/10 border border-line flex items-center justify-center text-gold-500 mb-5 group-hover:scale-105 transition-transform">
                   <Icon size={22} />

@@ -2,9 +2,11 @@ import React from 'react';
 import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
 import { SectionId } from '../types';
 import { useNavigate } from 'react-router-dom';
+import { useCountUp } from '../hooks/useCountUp';
 
 const Hero: React.FC = () => {
   const navigate = useNavigate();
+  const { ref: yearsRef, value: yearsValue } = useCountUp(30);
 
   const scrollTo = (id: SectionId) => {
     const el = document.getElementById(id);
@@ -59,7 +61,7 @@ const Hero: React.FC = () => {
                 { title: '更新できる資産化', body: '素材を“運用できる形”で納品。' },
                 { title: 'AIで発信を継続', body: '問い合わせ対応・情報発信を自動化。' },
               ].map((b) => (
-                <div key={b.title} className="rounded-2xl border border-line bg-canvas-2/60 backdrop-blur-sm p-4">
+                <div key={b.title} className="card-glow rounded-2xl border border-line bg-canvas-2/60 backdrop-blur-sm p-4">
                   <p className="text-sm font-medium text-ink">{b.title}</p>
                   <p className="mt-1 text-xs leading-relaxed text-ink-subtle">{b.body}</p>
                 </div>
@@ -94,7 +96,7 @@ const Hero: React.FC = () => {
             {/* Trust */}
             <div className="mt-10 flex flex-wrap items-center gap-6 text-xs text-ink-subtle">
               <div className="flex items-center gap-2">
-                <span className="font-serif text-2xl text-ink">30+</span>
+                <span ref={yearsRef} className="font-serif text-2xl text-ink">{yearsValue}+</span>
                 <span className="font-mono uppercase tracking-widest">Years</span>
               </div>
               <span className="h-4 w-px bg-line/50" />

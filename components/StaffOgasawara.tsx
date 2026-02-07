@@ -1,5 +1,6 @@
 import React from 'react';
 import { Award, Code, Database, Shield, User } from 'lucide-react';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const StaffOgasawara: React.FC = () => {
   const achievements = [
@@ -15,6 +16,8 @@ const StaffOgasawara: React.FC = () => {
     }
   ];
 
+  const { ref: sectionRef, isVisible } = useScrollReveal();
+
   return (
     <section className="relative py-20 md:py-28 overflow-hidden">
       {/* Background */}
@@ -22,7 +25,7 @@ const StaffOgasawara: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-canvas via-canvas-2/30 to-canvas" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-6">
+      <div ref={sectionRef} className={`mx-auto max-w-7xl px-6 reveal ${isVisible ? 'visible' : ''}`}>
         <div className="flex flex-col lg:flex-row gap-10 items-start">
           {/* Profile Card */}
           <div className="lg:w-[360px] lg:sticky lg:top-24">

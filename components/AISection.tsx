@@ -2,6 +2,8 @@ import React from 'react';
 import { SectionId } from '../types';
 import { Smartphone, MessageSquare, Users, Globe, ArrowRight, Zap } from 'lucide-react';
 import GeminiConceptGenerator from './GeminiConceptGenerator';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import SectionDivider from './SectionDivider';
 
 const AISection: React.FC = () => {
   const services = [
@@ -49,8 +51,11 @@ const AISection: React.FC = () => {
     return colors[color] || colors.amber;
   };
 
+  const { ref: sectionRef, isVisible } = useScrollReveal();
+
   return (
-    <section id={SectionId.AI} className="py-20 md:py-28 border-t border-line/50 relative overflow-hidden">
+    <section id={SectionId.AI} className="py-20 md:py-28 relative overflow-hidden">
+      <SectionDivider variant="sky" />
       {/* Cyber Grid Background */}
       <div
         className="absolute inset-0 opacity-[0.06] dark:opacity-[0.10]"
@@ -65,7 +70,7 @@ const AISection: React.FC = () => {
       <div className="absolute -top-40 -right-32 w-[520px] h-[520px] rounded-full bg-sky-500/10 blur-[90px]" />
       <div className="absolute -bottom-44 -left-32 w-[560px] h-[560px] rounded-full bg-cyan-500/10 blur-[110px]" />
 
-      <div className="mx-auto max-w-7xl px-6 relative z-10">
+      <div ref={sectionRef} className={`mx-auto max-w-7xl px-6 relative z-10 reveal ${isVisible ? 'visible' : ''}`}>
         <div className="text-center mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 text-sky-500 border border-sky-500/30 px-4 py-2 rounded-full bg-canvas/60 backdrop-blur-sm mb-6">
             <Zap size={16} />
@@ -90,7 +95,7 @@ const AISection: React.FC = () => {
             return (
               <div
                 key={index}
-                className={`rounded-3xl border border-line bg-canvas-2/45 backdrop-blur-sm p-6 md:p-8 ${colors.border} transition-all duration-500 group`}
+                className={`card-glow card-glow-ai rounded-3xl border border-line bg-canvas-2/45 backdrop-blur-sm p-6 md:p-8 ${colors.border} transition-all duration-500 group`}
               >
                 <div className={`w-14 h-14 ${colors.iconBg} border border-line rounded-2xl flex items-center justify-center mb-6 ${colors.text} group-hover:scale-110 transition-transform`}>
                   <Icon size={32} />

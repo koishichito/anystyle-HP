@@ -135,3 +135,116 @@ body {
 .animate-pulse-glow {
   animation: pulse-glow 8s ease-in-out infinite;
 }
+
+/* Scroll-reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Gradient glow card effect */
+.card-glow {
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgb(var(--gold-400) / 0) 0%,
+    rgb(var(--gold-400) / 0) 100%
+  );
+  z-index: -1;
+  transition: background 0.5s ease;
+}
+
+.card-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgb(var(--gold-400) / 0.15);
+}
+
+.card-glow:hover::before {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--gold-400) / 0.4) 0%,
+    rgb(var(--gold-500) / 0.1) 50%,
+    rgb(var(--gold-400) / 0.3) 100%
+  );
+}
+
+/* AI card glow variant */
+.card-glow-ai::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0) 0%,
+    rgba(56, 189, 248, 0) 100%
+  );
+  z-index: -1;
+  transition: background 0.5s ease;
+}
+
+.card-glow-ai:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(56, 189, 248, 0.15);
+}
+
+.card-glow-ai:hover::before {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.3) 0%,
+    rgba(6, 182, 212, 0.1) 50%,
+    rgba(56, 189, 248, 0.25) 100%
+  );
+}
