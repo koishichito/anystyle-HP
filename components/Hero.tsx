@@ -2,9 +2,11 @@ import React from 'react';
 import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
 import { SectionId } from '../types';
 import { useNavigate } from 'react-router-dom';
+import { useCountUp } from '../hooks/useCountUp';
 
 const Hero: React.FC = () => {
   const navigate = useNavigate();
+  const { ref: yearsRef, value: yearsValue } = useCountUp(30);
 
   const scrollTo = (id: SectionId) => {
     const el = document.getElementById(id);
@@ -94,7 +96,7 @@ const Hero: React.FC = () => {
             {/* Trust */}
             <div className="mt-10 flex flex-wrap items-center gap-6 text-xs text-ink-subtle">
               <div className="flex items-center gap-2">
-                <span className="font-serif text-2xl text-ink">30+</span>
+                <span ref={yearsRef} className="font-serif text-2xl text-ink">{yearsValue}+</span>
                 <span className="font-mono uppercase tracking-widest">Years</span>
               </div>
               <span className="h-4 w-px bg-line/50" />
